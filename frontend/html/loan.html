@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLoan - Préstamos</title>
+    <link rel="stylesheet" href="../css/loan.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">TechLoan</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="equipment.html">Equipos</a>
+            <a href="loan.html" class="active">Préstamos</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <h1>Gestión de Préstamos</h1>
+        </header>
+        <div class="content-area">
+            <div class="grid-container">
+                <section class="form-section">
+                    <h2>Registrar Préstamo</h2>
+                    <form id="loan-form">
+                        <div class="form-group-section">
+                            <h3>1. Datos del Solicitante</h3>
+                            <div class="form-group">
+                                <label for="br-dni">DNI *</label>
+                                <input type="text" id="br-dni" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="br-name">Nombres Completos *</label>
+                                <input type="text" id="br-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="br-email">Correo Electrónico *</label>
+                                <input type="email" id="br-email" required>
+                            </div>
+                            <div class="form-group flex-row">
+                                <div class="half-width">
+                                    <label for="br-phone">Teléfono *</label>
+                                    <input type="text" id="br-phone" required>
+                                </div>
+                                <div class="half-width">
+                                    <label for="br-dept">Área/Dependencia *</label>
+                                    <input type="text" id="br-dept" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group-section">
+                            <h3>2. Datos del Préstamo</h3>
+                            <div class="form-group">
+                                <label for="ln-equipment">Equipo * (Solo disponibles)</label>
+                                <select id="ln-equipment" required>
+                                    </select>
+                            </div>
+                            <div class="form-group flex-row">
+                                <div class="half-width">
+                                    <label for="ln-start">Fecha de Préstamo *</label>
+                                    <input type="date" id="ln-start" required>
+                                </div>
+                                <div class="half-width">
+                                    <label for="ln-end">Fecha Límite *</label>
+                                    <input type="date" id="ln-end" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Registrar Préstamo</button>
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('loan-form').reset()">Limpiar</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="table-section">
+                    <h2>Préstamos Registrados</h2>
+                    <div class="table-responsive">
+                        <table id="loan-table">
+                            <thead>
+                                <tr>
+                                    <th>Equipo</th>
+                                    <th>Solicitante</th>
+                                    <th>DNI</th>
+                                    <th>Fecha Préstamo</th>
+                                    <th>Fecha Límite</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                        <div id="empty-message" class="empty-message" style="display: none;">
+                            No hay préstamos registrados.
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <script src="../js/loan.js"></script>
+</body>
+</html>

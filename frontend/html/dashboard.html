@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLoan - Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">TechLoan</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="equipment.html">Equipos</a>
+            <a href="loan.html">Préstamos</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <h1>Dashboard Administrativo</h1>
+        </header>
+        <div class="content-area">
+
+            <section class="summary-cards">
+                <div class="card">
+                    <h3>Total Equipos</h3>
+                    <div class="card-value" id="val-total-eq">0</div>
+                </div>
+                <div class="card">
+                    <h3>Equipos Disponibles</h3>
+                    <div class="card-value available" id="val-avail-eq">0</div>
+                </div>
+                <div class="card">
+                    <h3>Equipos Prestados</h3>
+                    <div class="card-value loaned" id="val-loaned-eq">0</div>
+                </div>
+                <div class="card">
+                    <h3>Préstamos Vencidos</h3>
+                    <div class="card-value overdue" id="val-overdue-ln">0</div>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h2>Distribución de Equipos</h2>
+                    <canvas id="chart-equipment" width="300" height="200"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>Estado de Préstamos</h2>
+                    <canvas id="chart-loans" width="300" height="200"></canvas>
+                </div>
+            </section>
+
+            <section class="table-section">
+                <h2>Usuarios con Devolución Vencida</h2>
+                <div class="table-responsive">
+                    <table id="overdue-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre Completo</th>
+                                <th>DNI</th>
+                                <th>Equipo</th>
+                                <th>Fecha Límite</th>
+                                <th>Días Vencidos</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                    <div id="empty-message" class="empty-message" style="display: none;">
+                        No existen usuarios con devoluciones vencidas.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,20 +1,59 @@
+from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 from app.repositories.equipment_repository import EquipmentRepository
-from app.schemas.equipment_schema import EquipmentCreate
-from app.models.equipment_model import Equipment
+from app.schemas.equipment_schema import EquipmentCreate, EquipmentUpdate
 
+repo = EquipmentRepository()
 
-class EquipmentService:
-    def __init__(self, repository: EquipmentRepository):
-        self.repository = repository
+def create_equipment(db: Session, equipment: EquipmentCreate):
+    if not equipment.name or not equipment.name.strip():
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="El nombre del equipo es obligatorio.")
+    if not equipment.category or not equipment.category.strip():
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="La categoría del equipo es obligatoria.")
+    if equipment.status not in ["DISPONIBLE", "PRESTADO"]:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Estado no permitido. Debe ser 'AVAILABLE' o 'LOANED'.")
 
-    def register_equipment(self, equipment_data: EquipmentCreate) -> Equipment:
-        # Validación de negocio: El número de serie debe ser único
-        existing_equipment = self.repository.get_by_serial_number(equipment_data.serial_number)
-        if existing_equipment:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="El número de serie ya se encuentra registrado en el sistema."
-            )
+    existing = repo.get_by_code(db, equipment.code)
+    if existing:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El código de equipo ya se encuentra registrado.")
 
-        return self.repository.create(equipment_data)
+    return repo.create(db, equipment.model_dump())
+
+def get_all_equipment(db: Session):
+    return repo.get_all(db)
+
+def get_equipment_by_id(db: Session, equipment_id: int):
+    equipment = repo.get_by_id(db, equipment_id)
+    if not equipment:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Equipo no encontrado.")
+    return equipment
+
+def update_equipment(db: Session, equipment_id: int, equipment: EquipmentUpdate):
+    if not equipment.name or not equipment.name.strip():
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="El nombre del equipo es obligatorio.")
+    if not equipment.category or not equipment.category.strip():
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="La categoría del equipo es obligatoria.")
+    if equipment.status not in ["DISPONIBLE", "PRESTADO"]:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Estado no permitido. Debe ser 'AVAILABLE' o 'LOANED'.")
+
+    db_equipment = repo.get_by_id(db, equipment_id)
+    if not db_equipment:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Equipo no encontrado.")
+
+    if equipment.code != db_equipment.code:
+        existing = repo.get_by_code(db, equipment.code)
+        if existing:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="El código de equipo ya se encuentra registrado por otro equipo.")
+
+    return repo.update(db, equipment_id, equipment.model_dump(exclude_unset=True))
+
+def delete_equipment(db: Session, equipment_id: int):
+    db_equipment = repo.get_by_id(db, equipment_id)
+    if not db_equipment:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Equipo no encontrado.")
+
+    if repo.has_active_loans(db, equipment_id):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="No se puede eliminar el equipo porque tiene préstamos activos.")
+
+    repo.delete(db, equipment_id)
+    return {"detail": "Equipo eliminado correctamente."}

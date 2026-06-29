@@ -1,16 +1,23 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict
+from typing import Optional, Literal
+from datetime import datetime
 
-class EquipmentCreate(BaseModel):
-    name: str = Field(..., min_length=1, description="Nombre o modelo del equipo")
-    type: str = Field(..., min_length=1, description="Categoría del equipo (ej. Laptop, Proyector)")
-    serial_number: str = Field(..., min_length=1, description="Número de serie único de fábrica")
-
-class EquipmentResponse(BaseModel):
-    id: int
+class EquipmentBase(BaseModel):
+    code: str
     name: str
-    type: str
-    serial_number: str
-    status: str
+    category: str
+    description: Optional[str] = None
+    status: Literal["DISPONIBLE", "PRESTADO"]
 
-    class Config:
-        from_attributes = True
+class EquipmentCreate(EquipmentBase):
+    pass
+
+class EquipmentUpdate(EquipmentBase):
+    pass
+
+class EquipmentRead(EquipmentBase):
+    id: int
+    created_at: datetime
+    updated_at: Optional[datetime] = None
+
+    model_config = ConfigDict(from_attributes=True)

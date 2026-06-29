@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLoan - Equipos</title>
+    <link rel="stylesheet" href="../css/equipment.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">TechLoan</div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="equipment.html" class="active">Equipos</a>
+            <a href="loan.html">Préstamos</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <h1>Gestión de Equipos</h1>
+        </header>
+        <div class="content-area">
+            <div class="grid-container">
+                <section class="form-section">
+                    <h2>Registrar / Editar Equipo</h2>
+                    <form id="equipment-form">
+                        <input type="hidden" id="eq-id">
+                        <div class="form-group">
+                            <label for="eq-code">Código *</label>
+                            <input type="text" id="eq-code" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eq-name">Nombre *</label>
+                            <input type="text" id="eq-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eq-category">Categoría *</label>
+                            <input type="text" id="eq-category" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="eq-description">Descripción</label>
+                            <textarea id="eq-description" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="eq-status">Estado *</label>
+                            <select id="eq-status" required>
+                                <option value="DISPONIBLE">DISPONIBLE</option>
+                                <option value="PRESTADO">PRESTADO</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="btn-save">Registrar</button>
+                            <button type="button" class="btn btn-secondary" id="btn-cancel" onclick="resetForm()">Cancelar</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="table-section">
+                    <h2>Equipos Registrados</h2>
+                    <div class="table-responsive">
+                        <table id="equipment-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                        <div id="empty-message" class="empty-message" style="display: none;">
+                            No hay equipos registrados.
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <script src="../js/equipment.js"></script>
+</body>
+</html>
